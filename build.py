@@ -378,7 +378,17 @@ WORK = [
     ("onedaytailor", "OneDay Tailor", "https://onedaytailor.com/", "Client work",
      "Hong Kong tailoring and alteration service site, built as a modern SSR web app with an online booking flow."),
 ]
-HEADERS = {"run": "WHAT I RUN", "work": "SELECTED WORK", "skills": "SKILLS", "contact": "CONTACT"}
+HEADERS = {"run": "WHAT I RUN", "work": "SELECTED WORK", "oss": "OPEN SOURCE", "skills": "SKILLS", "contact": "CONTACT"}
+OSS = [
+    ("claude-agents-installer", "https://github.com/christechh/claude-agents-installer",
+     "Install Claude Code sub-agents and a CLAUDE.md into any repo, then let Claude adapt them to its stack.", "Shell"),
+]
+
+
+def oss_list():
+    return "<table>" + "".join(
+        f'<tr><td><b><a href="{u}">{n}</a></b> · <sub>{lang}</sub><br>{d}</td></tr>' for n, u, d, lang in OSS) + "</table>"
+
 INTRO = ("<b>Hi, I'm Chris.</b> Full-stack engineer, 11 years in. I design, build and run products end to end: "
          "AI tools, e-commerce platforms and the back-office systems behind them.<br>"
          "Laravel · Next.js · Vue · Python · fully remote from Taiwan.")
@@ -413,6 +423,7 @@ def content(readme):
         p("contrib", "Commits over the last 12 months"),
         p("h-run", HEADERS["run"]), cards(WORK[:2], readme),
         p("h-work", HEADERS["work"]), cards(WORK[2:], readme),
+        p("h-oss", HEADERS["oss"]), oss_list(),
         p("h-skills", HEADERS["skills"]), p("skills", "Skill levels: " + ", ".join(f"{n.title()} {v}" for _, _, rows in SKILLS for n, v in rows)),
         p("h-contact", HEADERS["contact"]), f"<p>{CONTACT}</p>",
     ])
